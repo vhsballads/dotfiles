@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# drop term|notes|top : show, hide or start a drop-down window
+# drop term|notes|top|music : show, hide or start a drop-down window
 id=drop-$1
 notes=~/Documents/notes.md
 if swaymsg -t get_tree | jq -e --arg i "$id" 'any(..|objects; .app_id? == $i)' >/dev/null; then
@@ -14,4 +14,5 @@ case $1 in
     term)  exec kitty --app-id "$id" ;;
     notes) exec kitty --app-id "$id" nvim "$notes" ;;
     top)   exec kitty --app-id "$id" btop ;;
+    music) exec kitty --app-id "$id" rmpc ;;
 esac

@@ -4,7 +4,7 @@
 
 *personal configuration for a fedora-based swayFX environment*
 
-[![screenshot](https://i.postimg.cc/x1dCdPKW/image.png)](https://postimg.cc/TpZG7gN9)
+![desktop](screenshots/desktop.png)
 
 </div>
 
@@ -35,10 +35,9 @@
 <details>
 <summary>./expand</summary>
 
-[![desktop](https://i.postimg.cc/x1dCdPKW/image.png)](https://postimg.cc/TpZG7gN9)
-[![secondesktop](https://i.postimg.cc/ydVHC3tS/image.png)](https://postimg.cc/zLPMnvJJ)
-[![launcher](https://i.postimg.cc/QdyqWY8h/image.png)](https://postimg.cc/bZ1n7TSB)
-[![detail](https://i.postimg.cc/85ZXTNDK/image.png)](https://postimg.cc/vg6tzR4f)
+![windows](screenshots/windows.png)
+![menu](screenshots/menu.png)
+![control-centre](screenshots/control-centre.png)
 
 </details>
 

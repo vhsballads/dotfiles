@@ -1,0 +1,60 @@
+# greyscale, to match the bar
+code_syntax_highlight = "bw"
+
+###############################################################################
+#                                 Base Colors                                 #
+###############################################################################
+
+#-- Full Screen
+full_screen_fg = "#eeeeee"
+full_screen_bg = "#101010"
+
+#-- Gradient
+# Note: This currently only supports two colors.
+gradient_color = ["#7c7c7c", "#eeeeee"]
+
+#-- File Panel
+file_panel_fg = "#eeeeee"
+file_panel_bg = "#101010"
+file_panel_border = "#525252"
+file_panel_border_active = "#eeeeee"
+file_panel_top_directory_icon = "#eeeeee"
+file_panel_top_path = "#eeeeee"
+file_panel_item_selected_fg = "#eeeeee"
+file_panel_item_selected_bg = "#3a3a3a"
+
+#-- Footer
+footer_fg = "#b9b9b9"
+footer_bg = "#101010"
+footer_border = "#525252"
+footer_border_active = "#eeeeee"
+
+#-- Sidebar
+sidebar_fg = "#b9b9b9"
+sidebar_bg = "#101010"
+sidebar_title = "#eeeeee"
+sidebar_border = "#525252"
+sidebar_border_active = "#eeeeee"
+sidebar_item_selected_fg = "#eeeeee"
+sidebar_item_selected_bg = "#101010"
+sidebar_divider = "#525252"
+
+#-- Modals
+modal_fg = "#eeeeee"
+modal_bg = "#101010"
+modal_border_active = "#eeeeee"
+modal_cancel_fg = "#eeeeee"
+modal_cancel_bg = "#3a3a3a"
+modal_confirm_fg = "#101010"
+modal_confirm_bg = "#eeeeee"
+
+#-- Help Menu
+help_menu_hotkey = "#eeeeee"
+help_menu_title = "#eeeeee"
+
+#-- Special
+cursor = "#eeeeee"
+correct = "#eeeeee"
+error = "#ff5555"
+hint = "#eeeeee"
+cancel = "#eeeeee"

@@ -73,3 +73,9 @@
 
 # machine-specific, never published
 *.local
+
+# mpd, superfile, firefox, screenshots
+!mpd/*
+!superfile/**
+!firefox/**
+!screenshots/*

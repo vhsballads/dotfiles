@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Float popup-sized windows instead of stretching them into a tile.
+# sway reports the size a window asked for before it is laid out. Anything that
+# asks for max_w x max_h or less is treated as a popup: Bitwarden and "sign in
+# with..." browser popups, small utilities, splash screens.
+# If something floats that shouldn't, add its app_id to `tile`.
+max_w=700 max_h=800
+tile='^(kitty|foot|footclient|org\.gnome\.Ptyxis|contour|mpv|vlc)$|^drop-'
+
+exec 9>"$SWAYSOCK.autofloat"; flock -n 9 || exit 0
+swaymsg -mt subscribe '["window"]' 9>&- | jq --unbuffered -r \
+    --argjson w $max_w --argjson h $max_h --arg tile "$tile" '
+    select(.change == "new") | .container
+    | (.app_id // .window_properties.class // "") as $app
+    | .geometry as $g
+    | select(.type == "con" and ($app | test($tile) | not))
+    | select($g.width > 1 and $g.height > 1 and $g.width <= $w and $g.height <= $h)
+    | "\(.id) \($g.width) \($g.height)"' |
+while read -r id w h; do
+    swaymsg -q "[con_id=$id] floating enable"
+    # the app may still be answering the first (tiled) size, so ask again
+    for wait in 0 0.1 0.3; do
+        sleep $wait
+        swaymsg -q "[con_id=$id] resize set $w px $h px, move position center"
+    done &
+done

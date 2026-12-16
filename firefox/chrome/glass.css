@@ -1,0 +1,39 @@
+/* Firefox in the colours of the bar. Only theme variables are set here: no
+ * layout, no hidden elements, nothing moved. To switch it off, remove the
+ * @import line at the top of userChrome.css and restart Firefox. */
+:root {
+  --toolbox-background-color: #0a0a0a !important;
+  --toolbox-background-color-inactive: #0a0a0a !important;
+  --toolbox-background-image: none !important;
+  --toolbox-text-color: #b9b9b9 !important;
+  --toolbox-text-color-inactive: #999999 !important;
+  --toolbar-background-color: #101010 !important;
+  --toolbar-text-color: #eeeeee !important;
+  --toolbar-field-background-color: #0a0a0a !important;
+  --toolbar-field-text-color: #eeeeee !important;
+  --toolbar-field-border-color: #292929 !important;
+  --toolbar-field-background-color-focus: #0a0a0a !important;
+  --toolbar-field-text-color-focus: #ffffff !important;
+  --toolbar-field-border-color-focus: #7c7c7c !important;
+  --urlbarview-background-color-selected: #eeeeee !important;
+  --urlbarview-text-color-selected: #101010 !important;
+  --tab-background-color-selected: #292929 !important;
+  --tab-text-color-selected: #ffffff !important;
+  --tab-border-color-selected: #525252 !important;
+  --urlbarview-text-color-action: #999999 !important;
+  --tab-border-radius: 0 !important;
+  --toolbarbutton-border-radius: 0 !important;
+  --urlbar-border-radius: 0 !important;
+  --panel-background-color: #101010 !important;
+  --panel-text-color: #eeeeee !important;
+  --panel-border-color: #292929 !important;
+  --panel-border-radius: 0 !important;
+  --sidebar-background-color: #0a0a0a !important;
+  --sidebar-text-color: #eeeeee !important;
+  --chrome-content-separator-color: #292929 !important;
+}
+
+#navigator-toolbox,
+#urlbar {
+  font-family: "Iosevka Nerd Font", monospace !important;
+}

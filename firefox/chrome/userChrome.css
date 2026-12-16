@@ -1,0 +1,26 @@
+@import url("glass.css");
+
+/* Firefox only: ignore GNOME's left-side window-button placement */
+@media (-moz-gtk-csd-reversed-placement) {
+  .titlebar-buttonbox-container {
+    order: 100 !important;
+  }
+}
+
+/* Keep the normal Linux order: minimize, maximize, close */
+.titlebar-buttonbox {
+  display: flex !important;
+  flex-direction: row !important;
+}
+
+.titlebar-min {
+  order: 1 !important;
+}
+
+.titlebar-max {
+  order: 2 !important;
+}
+
+.titlebar-close {
+  order: 3 !important;
+}
