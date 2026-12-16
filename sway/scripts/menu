@@ -90,14 +90,22 @@ wallpaper() {
 }
 
 power() {
-    case $(printf '%s\n' lock suspend hibernate 'log out' reboot 'power off' | ask power) in
+    case $(printf '%s\n' lock suspend hibernate 'log out' reboot 'reboot to windows' 'power off' | ask power) in
         lock) "$here/lock" ;;
         suspend) systemctl suspend ;;
         hibernate) systemctl hibernate ;;
         'log out') sure 'log out' && swaymsg exit ;;
         reboot) sure reboot && systemctl reboot ;;
+        'reboot to windows') to_windows ;;
         'power off') sure 'power off' && systemctl poweroff ;;
     esac
+}
+# One-time boot into Windows; the restart after that comes back here.
+to_windows() {
+    n=$(efibootmgr | sed -n 's/^Boot\([0-9A-F]\{4\}\)\*\{0,1\} Windows Boot Manager.*/\1/p' | head -n 1)
+    [ -n "$n" ] || { say "windows" "no windows boot entry found"; return 1; }
+    sure 'reboot to windows' || return
+    pkexec efibootmgr --quiet --bootnext "$n" && systemctl reboot
 }
 sure() { [ "$(printf 'no\nyes\n' | ask "$1?")" = yes ]; }
 
