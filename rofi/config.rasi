@@ -1,128 +1,51 @@
-// vim: fdm=marker
-
+/* Same recipe as the bar: dark glass, 1px pale line, square, Iosevka. */
 configuration {
-  modes: "window,drun,run,ssh";
-  font: "Iosevka 12";
-  display-drun: "";
+    modes: "drun,window,run";
+    font: "Iosevka Nerd Font 12";
+    show-icons: false;
+    drun-display-format: "{name}";
+    window-format: "{w:3} {c:24} {t}";
+    display-drun: "apps";
+    display-window: "window";
+    display-run: "run";
+    terminal: "kitty";
+    matching: "fuzzy";
+    sort: true;
+    sorting-method: "fzf";
 }
 
+/* start from nothing, so no default colours leak in */
+@theme "/dev/null"
+
 * {
-  // general
-  bg: #0a0908;
-  bgt: #08282895;
-  t: transparent;
-  fg: #eae0d5;
-
-  selected-bg: @fg;
-  selected-fg: @bg;
-
-  // for windows
-  active: #a9b665;
-  urgent: #fb4934;
+    background-color: transparent;
+    text-color: #eeeeee;
+    line: rgba(255, 255, 255, 10%);
 }
 
 window {
-  fullscreen: true;
-  padding: 30% 25%;       // you might want to ajust these to resize rofi.
-  transparency: "real";
-  background-color: @bgt;
-  border-color: @t;
-  opacity: 0.5;
+    width: 620px;
+    background-color: rgba(0, 0, 0, 55%);
+    border: 1px;
+    border-color: @line;
 }
-
-listview {
-  border: 0 0 0 0;
-  padding: 23 0 0;
-  scrollbar: false;
-}
-
-scrollbar {
-    width:        4px;
-    border:       0;
-    handle-color: @fg;
-    handle-width: 8px;
-    padding:      0 5;
-}
-
-entry {
-    placeholder: "Search...";
-}
-
-
-textbox {
-    text-color: @fg;
-}
-
-element {
-    border:  0;
-    padding: 2px;
-}
-element.normal.normal {
-    background-color: @t;
-    text-color:       @fg;
-}
-element.normal.urgent {
-    background-color: @t;
-    text-color:       @urgent;
-}
-element.normal.active {
-    background-color: @t;
-    text-color:       @active;
-}
-element.selected.normal {
-    background-color: @selected-bg;
-    text-color:       @selected-fg;
-}
-element.selected.urgent {
-    background-color: @selected-bg;
-    text-color:       @urgent;
-}
-element.selected.active {
-    background-color: @selected-bg;
-    text-color:       @selected-fg;
-}
-element.alternate.normal {
-    background-color: @t;
-    text-color:       @fg;
-}
-element.alternate.urgent {
-    background-color: @t;
-    text-color:       @urgent;
-}
-element.alternate.active {
-    background-color: @t;
-    text-color:       @active;
-}
-
-sidebar {
-    border:       2px 0 0;
-    border-color: @fg;
-}
+mainbox { padding: 8px; spacing: 8px; }
 
 inputbar {
-    spacing:    0;
-    text-color: @fg;
-    padding:    2px;
-    children:   [ prompt, textbox-prompt-sep, entry, case-indicator ];
+    padding: 6px 10px;
+    spacing: 10px;
+    background-color: rgba(0, 0, 0, 25%);
+    border: 1px;
+    border-color: @line;
+    children: [ prompt, entry, num-filtered-rows ];
 }
+prompt { text-color: #999999; }
+entry { placeholder: ""; cursor: text; }
+num-filtered-rows { text-color: #999999; }
 
-case-indicator,
-entry,
-prompt,
-button {
-    spacing:    0;
-    text-color: @fg;
-}
-
-button.selected {
-    background-color: @bg;
-    text-color:       @fg;
-}
-
-textbox-prompt-sep {
-    expand:     false;
-    str:        "";
-    text-color: @fg;
-    margin:     0 0.3em 0 0;
-}
-// }}}
+listview { lines: 13; fixed-height: false; scrollbar: false; spacing: 0; }
+element { padding: 4px 10px; }
+element-text { background-color: inherit; text-color: inherit; highlight: bold; }
+element selected { background-color: #eeeeee; text-color: #101010; }
+element normal.urgent { text-color: #ff5555; }
+message, error-message { padding: 6px 10px; }

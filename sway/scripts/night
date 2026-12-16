@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# night on|off|toggle|state   (warm colours after sunset)
+# Your position goes in ~/.config/sway/location.local, e.g.  -l 51.5 -L -0.1
+read -ra where 2>/dev/null <~/.config/sway/location.local || where=(-S 07:00 -s 20:00)
+on() { pgrep -x wlsunset >/dev/null; }
+case $1 in
+    on)     on || { setsid -f wlsunset "${where[@]}" >/dev/null 2>&1; } ;;
+    off)    pkill -x wlsunset ;;
+    toggle) if on; then "$0" off; else "$0" on; fi ;;
+    state)  on && echo true || echo false ;;
+esac

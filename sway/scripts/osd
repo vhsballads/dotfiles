@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# osd daemon | vol up|down|mute | sol up|down | mic
+fifo=$SWAYSOCK.wob
+show() { [ -p "$fifo" ] && timeout 0.3 sh -c 'echo "$1" > "$2"' _ "$1" "$fifo"; }
+volume() {
+    if [ "$(pamixer --get-mute)" = true ]; then show 0; return; fi
+    v=$(pamixer --get-volume); show $(( v > 100 ? 100 : v ))
+}
+case $1 in
+    daemon)
+        pkill -x wob
+        [ -p "$fifo" ] || { rm -f "$fifo"; mkfifo "$fifo"; }
+        # opened read+write so a key press never blocks waiting for a reader
+        exec 3<>"$fifo"
+        exec wob <&3 ;;
+    vol)
+        case $2 in
+            up)   pamixer --allow-boost -ui 2 ;;
+            down) pamixer --allow-boost -ud 2 ;;
+            mute) pamixer --toggle-mute ;;
+        esac
+        volume ;;
+    sol)
+        case $2 in
+            up)   brightnessctl -q set +5% ;;
+            down) brightnessctl -q -n set 5%- ;;
+        esac
+        show $(( $(brightnessctl get) * 100 / $(brightnessctl max) )) ;;
+    mic)
+        pactl set-source-mute @DEFAULT_SOURCE@ toggle
+        case $(pactl get-source-mute @DEFAULT_SOURCE@) in
+            *yes) m="mic off" ;; *) m="mic on" ;;
+        esac
+        notify-send -e -t 1200 -h string:x-canonical-private-synchronous:mic "$m" ;;
+esac

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Lock the screen. Look: ~/.config/swaylock/config
+pgrep -x swaylock >/dev/null && exit 0
+img=~/.cache/lock.png
+if [ -s "$img" ]; then swaylock -f -i "$img"; else swaylock -f; fi

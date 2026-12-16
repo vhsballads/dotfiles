@@ -6,67 +6,97 @@
     font-weight: 500;
     font-size: 14px;
     padding: 0;
-    color: #eeeeee; /* default text */
-}
-
-window#waybar {
-    background: rgba(0, 0, 0, 0.35); /* semi-transparent black */
-    border: 1px solid rgba(255, 255, 255, 0.1); /* subtle border */
-    
-}
-
-tooltip {
-    background-color: rgba(0, 0, 0, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.1);
     color: #eeeeee;
 }
 
+window#waybar {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+tooltip {
+    background-color: rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+tooltip label { padding: 4px; }
+
+#mode,
 #clock,
-#tray,
+#mpris,
 #cpu,
-#backlight,
 #memory,
+#backlight,
+#power-profiles-daemon,
+#idle_inhibitor,
 #battery,
 #network,
-#power-profiles-daemon,
-#pulseaudio {
+#bluetooth,
+#pulseaudio,
+#language,
+#tray,
+#custom-notifications,
+#custom-power {
     margin: 6px 6px 6px 0px;
     padding: 2px 8px;
-    background-color: rgba(0, 0, 0, 0.25); /* subtle transparency */
+    background-color: rgba(0, 0, 0, 0.25);
     border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background-color 120ms;
+}
+
+/* anything you can click answers the pointer */
+#clock:hover,
+#mpris:hover,
+#cpu:hover,
+#memory:hover,
+#power-profiles-daemon:hover,
+#idle_inhibitor:hover,
+#battery:hover,
+#network:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#language:hover,
+#custom-notifications:hover,
+#custom-power:hover {
+    background-color: rgba(255, 255, 255, 0.15);
 }
 
 #workspaces {
     background-color: rgba(0, 0, 0, 0.25);
-    margin: 6px 0px 6px 6px;
+    margin: 6px 6px 6px 6px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #eeeeee;
 }
-
 #workspaces button {
     all: initial;
     min-width: 0;
     padding: 2px 6px;
-    color: #cccccc;
+}
+#workspaces button label { color: #999999; }
+#workspaces button:hover { background-color: rgba(255, 255, 255, 0.08); }
+#workspaces button.focused { background-color: rgba(255, 255, 255, 0.15); }
+#workspaces button.focused label { color: #ffffff; }
+#workspaces button.urgent label { color: #ff5555; }
+
+#window { margin-left: 4px; color: #999999; }
+
+/* inverted = a mode is active */
+#mode,
+#idle_inhibitor.activated {
+    background-color: #eeeeee;
+    color: #101010;
 }
 
-#workspaces button.focused {
-    color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.15); /* subtle highlight */
-}
-
-#workspaces button.urgent {
-    background-color: rgba(255, 255, 255, 0.05);
-    color: #ff4444; /* small accent for urgent */
-}
+/* off / quiet states are dimmed */
+#mpris.paused,
+#bluetooth.off,
+#bluetooth.disabled,
+#pulseaudio.muted,
+#network.disconnected { color: #999999; }
 
 #cpu.critical,
 #memory.critical,
-#battery.warning,
-#battery.critical,
-#battery.urgent {
+#battery.warning:not(.charging),
+#battery.critical:not(.charging) {
     background-color: rgba(0, 0, 0, 0.5);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #ff5555; /* red alert */
+    color: #ff5555;
 }
-

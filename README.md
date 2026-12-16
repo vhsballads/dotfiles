@@ -19,6 +19,9 @@
 | **WM** | [SwayFX](https://github.com/WillPower3309/swayfx) |
 | **Bar** | [Waybar](https://github.com/Alexays/Waybar) |
 | **Launcher** | [Rofi](https://github.com/davatorium/rofi) |
+| **Notifications / control centre** | [SwayNotificationCenter](https://github.com/ErikReider/SwayNotificationCenter) |
+| **Lock** | [swaylock](https://github.com/swaywm/swaylock) + [swayidle](https://github.com/swaywm/swayidle) |
+| **Volume / brightness popup** | [wob](https://github.com/francma/wob) |
 | **Terminal** | [Kitty](https://github.com/kovidgoyal/kitty) |
 | **Colours** | [Pywal](https://github.com/dylanaraps/wal) |
 | **Fonts** | Iosevka Nerd Font · Envy Code R via [Embellish](https://github.com/getnf/embellish) |

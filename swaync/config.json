@@ -1,0 +1,98 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "layer-shell": true,
+  "cssPriority": "user",
+  "control-center-width": 380,
+  "control-center-margin-top": 4,
+  "control-center-margin-bottom": 4,
+  "control-center-margin-right": 4,
+  "fit-to-screen": true,
+  "notification-window-width": 380,
+  "notification-icon-size": 32,
+  "notification-body-image-height": 120,
+  "notification-body-image-width": 200,
+  "timeout": 6,
+  "timeout-low": 3,
+  "timeout-critical": 0,
+  "transition-time": 120,
+  "hide-on-action": true,
+  "widgets": [
+    "buttons-grid",
+    "volume",
+    "backlight",
+    "mpris",
+    "dnd",
+    "title",
+    "notifications"
+  ],
+  "widget-config": {
+    "buttons-grid": {
+      "buttons-per-row": 3,
+      "actions": [
+        {
+          "label": "wifi",
+          "type": "toggle",
+          "command": "~/.config/sway/scripts/quick wifi",
+          "update-command": "~/.config/sway/scripts/quick wifi state"
+        },
+        {
+          "label": "bluetooth",
+          "type": "toggle",
+          "command": "~/.config/sway/scripts/quick bluetooth",
+          "update-command": "~/.config/sway/scripts/quick bluetooth state"
+        },
+        {
+          "label": "night",
+          "type": "toggle",
+          "command": "~/.config/sway/scripts/quick night",
+          "update-command": "~/.config/sway/scripts/quick night state"
+        },
+        {
+          "label": "screenshot",
+          "command": "swaync-client -cp -sw; sleep 0.4; ~/.config/sway/scripts/shot area edit"
+        },
+        {
+          "label": "output",
+          "command": "swaync-client -cp -sw; sleep 0.4; ~/.config/sway/scripts/menu audio"
+        },
+        {
+          "label": "power",
+          "command": "swaync-client -cp -sw; sleep 0.4; ~/.config/sway/scripts/menu power"
+        }
+      ]
+    },
+    "volume": {
+      "label": "vol",
+      "show-per-app": true,
+      "show-per-app-label": true,
+      "show-per-app-icon": false,
+      "empty-list-label": "nothing playing",
+      "expand-button-label": "+",
+      "collapse-button-label": "-"
+    },
+    "backlight": {
+      "label": "sol",
+      "device": "intel_backlight",
+      "min": 1
+    },
+    "mpris": {
+      "autohide": true,
+      "show-album-art": "never"
+    },
+    "dnd": {
+      "text": "do not disturb"
+    },
+    "title": {
+      "text": "notifications",
+      "clear-all-button": true,
+      "button-text": "clear"
+    },
+    "notifications": {
+      "vexpand": true
+    }
+  }
+}

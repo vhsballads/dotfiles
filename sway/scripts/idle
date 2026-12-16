@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# 5 min: lock. 6 min: screen off. Always lock before sleep or hibernate.
+pkill -x swayidle
+lock=~/.config/sway/scripts/lock
+exec swayidle -w \
+    timeout 300 "$lock" \
+    timeout 360 'swaymsg "output * power off"' \
+    resume 'swaymsg "output * power on"' \
+    before-sleep "$lock" \
+    lock "$lock"

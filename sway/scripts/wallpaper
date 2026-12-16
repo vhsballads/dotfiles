@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# wallpaper set <file> | restore
+# Also prepares the blurred, darkened copy the lock screen uses.
+state=~/.local/state/sway-wallpaper
+default=~/Documents/Wallpapers/mary.jpg
+mkdir -p ~/.local/state
+case $1 in
+    set)     img=$2 ;;
+    restore) img=$(cat "$state" 2>/dev/null) ;;
+    *) echo "usage: wallpaper set <file> | restore"; exit 1 ;;
+esac
+[ -f "$img" ] || img=$default
+swaymsg -q "output * bg \"$img\" fill"
+if [ "$img" != "$(cat "$state" 2>/dev/null)" ] || [ ! -s ~/.cache/lock.png ]; then
+    printf '%s' "$img" > "$state"
+    magick "${img}[0]" -resize 1920x1200^ -gravity center -extent 1920x1200 \
+        -scale 25% -blur 0x5 -resize 400% -brightness-contrast -18x0 \
+        ~/.cache/lock.tmp.png && mv ~/.cache/lock.tmp.png ~/.cache/lock.png
+fi

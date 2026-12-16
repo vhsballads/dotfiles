@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# shot screen|output|window|pick|area  copy|save|edit
+dir=$(xdg-user-dir PICTURES)/Screenshots
+file=$dir/$(date +%Y-%m-%d_%H-%M-%S).png
+mkdir -p "$dir"
+sel() { slurp -b 00000066 -c eeeeeeaa -w 1 "$@"; }
+tree() { swaymsg -t get_tree | jq -r "$1"' | .rect | "\(.x),\(.y) \(.width)x\(.height)"'; }
+
+case $1 in
+    screen) args=() ;;
+    output) args=(-o "$(swaymsg -t get_outputs | jq -r '.[]|select(.focused).name')") ;;
+    window) g=$(tree '..|objects|select(.focused? and .pid?)'); [ -n "$g" ] || exit 0; args=(-g "$g") ;;
+    pick)   g=$(tree '..|objects|select(.pid? and .visible?)' | sel -r) || exit 0; args=(-g "$g") ;;
+    area)   g=$(sel) || exit 0; args=(-g "$g") ;;
+    *) exit 1 ;;
+esac
+
+case $2 in
+    copy) grim "${args[@]}" - | wl-copy -t image/png && notify-send -e -t 2000 "screenshot copied" ;;
+    save) grim "${args[@]}" "$file" && notify-send -t 4000 "screenshot saved" "${file/#$HOME/\~}" ;;
+    edit) grim "${args[@]}" - | satty -f - -o "$file" --copy-command wl-copy --early-exit ;;
+esac

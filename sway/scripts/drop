@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# drop term|notes|top : show, hide or start a drop-down window
+id=drop-$1
+notes=~/Documents/notes.md
+if swaymsg -t get_tree | jq -e --arg i "$id" 'any(..|objects; .app_id? == $i)' >/dev/null; then
+    if swaymsg -t get_tree | jq -e --arg i "$id" 'any(..|objects; .app_id? == $i and .focused)' >/dev/null; then
+        swaymsg -q "[app_id=\"^$id\$\"] move scratchpad"
+    else
+        swaymsg -q "[app_id=\"^$id\$\"] move scratchpad, scratchpad show"
+    fi
+    exit
+fi
+case $1 in
+    term)  exec kitty --app-id "$id" ;;
+    notes) exec kitty --app-id "$id" nvim "$notes" ;;
+    top)   exec kitty --app-id "$id" btop ;;
+esac

@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# One menu, one look. `menu` lists everything; `menu wifi` etc. jumps straight in.
+here=~/.config/sway/scripts
+ask() { rofi -dmenu -i -p "$1" "${@:2}"; }
+say() { notify-send -e -t 4000 "$@"; }
+
+apps()    { rofi -show drun; }
+windows() { rofi -show window; }
+run()     { rofi -show run; }
+
+files() {
+    cd ~ || exit
+    f=$(find Desktop Documents Downloads Music Pictures Videos -maxdepth 6 \
+        -name '.*' -prune -o -name node_modules -prune -o -type f -print 2>/dev/null | ask file) || exit
+    [ -n "$f" ] && xdg-open "$HOME/$f"
+}
+
+clipboard() {
+    c=$( { cliphist list; printf '\tclear history\n'; } | ask clip -display-columns 2) || exit
+    if [ "$c" = $'\tclear history' ]; then cliphist wipe; else printf '%s' "$c" | cliphist decode | wl-copy; fi
+}
+
+wifi() {
+    if [ "$(nmcli radio wifi)" = disabled ]; then
+        [ "$(echo 'turn on' | ask wifi)" = 'turn on' ] && nmcli radio wifi on
+        exit
+    fi
+    nets=$(nmcli -t -f IN-USE,SIGNAL,SECURITY,SSID dev wifi list | sed 's/\\:/:/g' |
+        awk -F: '{ s=$4; for(i=5;i<=NF;i++) s=s":"$i
+                   if (s!="" && !seen[s]++) printf "%s %3d%%  %-4s  %s\n", ($1=="*"?"*":" "), $2, ($3==""||$3=="--"?"open":"lock"), s }')
+    c=$(printf '%s\n' "$nets" 'rescan' 'turn off' 'edit connections' | ask wifi) || exit
+    case $c in
+        '') exit ;;
+        rescan) nmcli dev wifi rescan; sleep 2; exec "$0" wifi ;;
+        'turn off') nmcli radio wifi off; exit ;;
+        'edit connections') exec nm-connection-editor ;;
+        '*'*) exit ;;
+    esac
+    ssid=${c:14}
+    if nmcli -t -f NAME con show | sed 's/\\:/:/g' | grep -Fxq -- "$ssid"; then
+        out=$(nmcli con up id "$ssid" 2>&1)
+    elif [ "${c:8:4}" = open ]; then
+        out=$(nmcli dev wifi connect "$ssid" 2>&1)
+    else
+        pass=$(ask password -password -lines 0 </dev/null) || exit
+        # fed on stdin so the password never shows up in the process list
+        out=$(printf '%s\n' "$pass" | nmcli --ask dev wifi connect "$ssid" 2>&1)
+    fi && say "wifi" "connected to $ssid" || say "wifi" "${out##*$'\n'}"
+}
+
+bluetooth() {
+    if ! bluetoothctl show | grep -q 'Powered: yes'; then
+        [ "$(echo 'turn on' | ask bt)" = 'turn on' ] && bluetoothctl power on
+        exit
+    fi
+    on=$(bluetoothctl devices Connected)
+    list=$(bluetoothctl devices Paired | while read -r _ mac name; do
+        grep -q "$mac" <<<"$on" && m='*' || m=' '
+        printf '%s %s  %s\n' "$m" "$mac" "$name"
+    done)
+    c=$(printf '%s\n' "$list" 'pair new device' 'turn off' | sed '/^$/d' | ask bt) || exit
+    case $c in
+        '') exit ;;
+        'pair new device') exec blueman-manager ;;
+        'turn off') bluetoothctl power off; exit ;;
+    esac
+    mac=${c:2:17}; name=${c:21}
+    case $c in '*'*) do=disconnect ;; *) do=connect ;; esac
+    bluetoothctl "$do" "$mac" >/dev/null && say "bluetooth" "${do}ed: $name" || say "bluetooth" "could not $do: $name"
+}
+
+audio() {
+    cur=$(pactl get-default-sink)
+    c=$(pactl -f json list sinks | jq -r --arg c "$cur" '.[]|(if .name==$c then "* " else "  " end)+.description' | ask output) || exit
+    n=$(pactl -f json list sinks | jq -r --arg d "${c:2}" 'first(.[]|select(.description==$d)).name')
+    [ -n "$n" ] && pactl set-default-sink "$n"
+}
+
+profile() {
+    svc=(net.hadess.PowerProfiles /net/hadess/PowerProfiles net.hadess.PowerProfiles ActiveProfile)
+    cur=$(busctl get-property "${svc[@]}" | cut -d'"' -f2)
+    c=$(printf '%s\n' power-saver balanced performance | sed "s/^/  /; s/^  $cur\$/* $cur/" | ask power) || exit
+    [ -n "$c" ] && busctl set-property "${svc[@]}" s "${c:2}"
+}
+
+wallpaper() {
+    w=~/Documents/Wallpapers
+    c=$(cd "$w" && find . -maxdepth 1 -type f -iregex '.*\.\(jpe?g\|png\|webp\)' -printf '%f\n' | sort | ask wallpaper) || exit
+    [ -f "$w/$c" ] && "$here/wallpaper" set "$w/$c"
+}
+
+power() {
+    case $(printf '%s\n' lock suspend hibernate 'log out' reboot 'power off' | ask power) in
+        lock) "$here/lock" ;;
+        suspend) systemctl suspend ;;
+        hibernate) systemctl hibernate ;;
+        'log out') sure 'log out' && swaymsg exit ;;
+        reboot) sure reboot && systemctl reboot ;;
+        'power off') sure 'power off' && systemctl poweroff ;;
+    esac
+}
+sure() { [ "$(printf 'no\nyes\n' | ask "$1?")" = yes ]; }
+
+keys() { sed -n 's/^#: //p' ~/.config/sway/config.d/30-keys.conf | ask keys >/dev/null; }
+night() { "$here/night" toggle; }
+
+all='apps windows files clipboard run wifi bluetooth audio profile night wallpaper keys power'
+pick=$1
+[ -n "$pick" ] || pick=$(tr ' ' '\n' <<<"$all" | ask menu) || exit
+case " $all " in *" $pick "*) "$pick" ;; esac

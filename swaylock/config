@@ -1,0 +1,27 @@
+font=Iosevka Nerd Font
+font-size=16
+color=101010
+scaling=fill
+indicator-radius=70
+indicator-thickness=2
+show-keyboard-layout
+line-uses-inside
+inside-color=0000008c
+ring-color=ffffff33
+key-hl-color=eeeeee
+bs-hl-color=999999
+separator-color=00000000
+text-color=eeeeee
+inside-ver-color=0000008c
+ring-ver-color=eeeeee
+text-ver-color=eeeeee
+inside-clear-color=0000008c
+ring-clear-color=999999
+text-clear-color=999999
+inside-wrong-color=0000008c
+ring-wrong-color=ff5555
+text-wrong-color=ff5555
+layout-bg-color=0000008c
+layout-border-color=ffffff1a
+layout-text-color=eeeeee
+indicator-idle-visible

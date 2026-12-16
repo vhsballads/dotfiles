@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Control-centre toggles. quick wifi|bluetooth|night        apply $SWAYNC_TOGGLE_STATE
+#                         quick wifi|bluetooth|night state  print true/false
+[ "$SWAYNC_TOGGLE_STATE" = true ] && to=on || to=off
+case $1:$2 in
+    wifi:state)      [ "$(nmcli radio wifi)" = enabled ] && echo true || echo false ;;
+    bluetooth:state) bluetoothctl show | grep -q 'Powered: yes' && echo true || echo false ;;
+    night:state)     ~/.config/sway/scripts/night state ;;
+    wifi:)           nmcli radio wifi $to ;;
+    bluetooth:)      bluetoothctl power $to ;;
+    night:)          ~/.config/sway/scripts/night $to ;;
+esac

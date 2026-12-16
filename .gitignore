@@ -61,3 +61,15 @@
 
 # zathura
 !zathura/*
+
+# swaync, swaylock, wob
+!swaync/*
+!swaylock/*
+!wob/*
+
+# sway helpers, btop themes
+!sway/**
+!btop/**
+
+# machine-specific, never published
+*.local

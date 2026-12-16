@@ -1,0 +1,107 @@
+/* Same recipe as the bar: dark glass, 1px pale line, square, Iosevka. */
+:root {
+    --noti-border-color: rgba(255, 255, 255, 0.1);
+    --border-radius: 0px;
+}
+* {
+    font-family: "Iosevka Nerd Font";
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 0;
+    text-shadow: none;
+    box-shadow: none;
+    outline: none;
+    color: #eeeeee;
+}
+
+/* the layers behind the panel and popups stay invisible */
+window,
+.blank-window,
+.floating-notifications,
+.control-center-list,
+.widget-notifications,
+.notification-group { background: transparent; }
+
+.control-center {
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 6px;
+}
+.widget { margin: 6px; }
+
+button,
+.close-button,
+.notification-action {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 4px 10px;
+    min-height: 0;
+}
+button:hover,
+.notification-action:hover,
+.notification-default-action:hover { background: rgba(255, 255, 255, 0.15); }
+
+/* toggles: inverted when on */
+.widget-buttons-grid { padding: 0; background: none; }
+.widget-buttons-grid flowboxchild { padding: 0; background: none; }
+.widget-buttons-grid flowboxchild > button { margin: 2px; padding: 8px; }
+.widget-buttons-grid flowboxchild > button.active,
+.widget-buttons-grid flowboxchild > button:checked { background: #eeeeee; }
+.widget-buttons-grid flowboxchild > button.active label,
+.widget-buttons-grid flowboxchild > button:checked label { color: #101010; }
+
+.widget-volume,
+.widget-backlight { background: none; padding: 0; }
+scale { padding: 0 8px; }
+scale trough {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    min-height: 6px;
+}
+scale highlight { background: #eeeeee; border: none; min-height: 6px; }
+scale slider {
+    background: #eeeeee;
+    border: none;
+    min-width: 6px;
+    min-height: 16px;
+    margin: -5px 0;
+}
+
+.widget-mpris .widget-mpris-player {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    margin: 0;
+}
+.widget-mpris-title { font-weight: 700; }
+.widget-mpris-subtitle { color: #999999; }
+.widget-mpris button { border: none; background: none; }
+
+.widget-title > label,
+.widget-dnd > label { font-size: 14px; color: #999999; }
+switch {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    min-height: 0;
+    padding: 1px;
+}
+switch slider { background: #999999; min-width: 18px; min-height: 14px; border: none; }
+switch:checked { background: rgba(255, 255, 255, 0.25); }
+switch:checked slider { background: #eeeeee; }
+
+.control-center-list-placeholder { opacity: 0.4; }
+
+.notification-row { background: none; }
+.notification-row .notification-background { padding: 3px 6px; background: none; }
+.notification {
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0;
+}
+.control-center .notification { background: rgba(0, 0, 0, 0.25); }
+.notification.critical { border-color: #ff5555; }
+.notification-default-action { background: none; border: none; padding: 8px; }
+.notification-content { background: none; padding: 0; }
+.summary { font-weight: 700; font-size: 14px; }
+.body, .time { color: #b9b9b9; font-size: 13px; background: none; }
+.close-button { min-width: 18px; min-height: 18px; padding: 0; margin: 8px 12px; }

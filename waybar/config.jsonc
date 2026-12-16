@@ -1,32 +1,20 @@
-
 {
     "layer": "top",
     "spacing": 0,
-    "height": 0,
 
-    "margin-top": 0,
-    "margin-right": 0,
-    "margin-bottom": 0,
-    "margin-left": 0,
-
-    "modules-left": [
-        "sway/workspaces"
-    ],
-
-    "modules-center": [
-        "clock"
-    ],
-
+    "modules-left": ["sway/workspaces", "sway/mode", "sway/window"],
+    "modules-center": ["clock"],
     "modules-right": [
-	"battery",
-	"power-profiles-daemon",
-	"backlight",
-        "tray",
-        "cpu_text",
-        "cpu",
-        "memory",
+        "mpris",
+        "group/sys",
+        "battery",
         "network",
-        "pulseaudio"
+        "bluetooth",
+        "pulseaudio",
+        "sway/language",
+        "tray",
+        "custom/notifications",
+        "custom/power"
     ],
 
     "sway/workspaces": {
@@ -35,45 +23,113 @@
         "tooltip": false
     },
 
+    // shows resize / screenshot mode and what its keys do
+    "sway/mode": { "format": "{}", "tooltip": false },
+
+    "sway/window": { "format": "{title}", "max-length": 38, "tooltip": false },
+
+    // left: control centre, right: calendar app, hover: month
     "clock": {
         "format": "{:%I:%M %p - %a, %d %b %Y}",
-        "tooltip": false
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "format": {
+                "months": "<b>{}</b>",
+                "weekdays": "<span color='#999999'>{}</span>",
+                "today": "<span color='#000000' background='#eeeeee'>{}</span>"
+            }
+        },
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "gnome-calendar"
+    },
+
+    "mpris": {
+        "format": "{status_icon} {dynamic}",
+        "dynamic-order": ["title", "artist"],
+        "dynamic-len": 28,
+        "status-icons": { "playing": ">", "paused": "||", "stopped": "." },
+        "tooltip-format": "{title}\n{artist}\n\nclick: play/pause\nright: next  middle: previous"
+    },
+
+    // cpu stays visible, hover slides the rest out
+    "group/sys": {
+        "orientation": "inherit",
+        "drawer": { "transition-duration": 200, "transition-left-to-right": false },
+        "modules": ["cpu", "memory", "backlight", "power-profiles-daemon", "idle_inhibitor"]
     },
 
     "cpu": {
         "format": "cpu {usage}%",
         "interval": 2,
-
-        "states": {
-            "critical": 90
-        }
+        "states": { "critical": 90 },
+        "on-click": "~/.config/sway/scripts/drop top"
     },
 
     "memory": {
         "format": "mem {percentage}%",
         "interval": 2,
+        "states": { "critical": 80 },
+        "tooltip-format": "{used:0.1f} of {total:0.1f} GiB",
+        "on-click": "~/.config/sway/scripts/drop top"
+    },
 
-        "states": {
-            "critical": 80
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "sol {percent}%",
+        "tooltip": false
+    },
+
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "power profile: {profile}",
+        "format-icons": {
+            "default": "nrm",
+            "performance": "per",
+            "balanced": "bal",
+            "power-saver": "eco"
         }
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": { "activated": "awake", "deactivated": "idle" },
+        "tooltip-format-activated": "staying awake: no auto-lock",
+        "tooltip-format-deactivated": "locks after 5 minutes"
     },
 
     "battery": {
         "format": "bat {capacity}%",
+        "format-charging": "chg {capacity}%",
+        "format-full": "bat full",
         "interval": 5,
-        "states": {
-            "warning": 20,
-            "critical": 10
-        },
-        "tooltip": false
+        "states": { "warning": 20, "critical": 10 },
+        "tooltip-format": "{timeTo}\n{power:0.1f} W",
+        "on-click": "~/.config/sway/scripts/menu profile"
     },
 
     "network": {
-        "format-wifi" : "wifi {bandwidthDownBits}",
+        "format-wifi": "wifi {bandwidthDownBits}",
         "format-ethernet": "enth {bandwidthDownBits}",
-        "format-disconnected" : "no network",
+        "format-disconnected": "no network",
         "interval": 5,
-        "tooltip": false
+        "tooltip-format-wifi": "{essid}  {signalStrength}%\n{ipaddr}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+        "on-click": "~/.config/sway/scripts/menu wifi",
+        "on-click-right": "nm-connection-editor"
+    },
+
+    "bluetooth": {
+        "format": "bt on",
+        "format-off": "bt off",
+        "format-disabled": "bt off",
+        "format-connected": "bt {num_connections}",
+        "tooltip-format": "no devices connected",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "tooltip-format-enumerate-connected-battery": "{device_alias}  {device_battery_percentage}%",
+        "on-click": "~/.config/sway/scripts/menu bluetooth",
+        "on-click-right": "blueman-manager"
     },
 
     "pulseaudio": {
@@ -81,25 +137,43 @@
         "max-volume": 150,
         "format": "vol {volume}%",
         "format-bluetooth": "vol {volume}%",
-        "nospacing": 1,
+        "format-muted": "muted",
+        "format-bluetooth-muted": "muted",
+        "tooltip-format": "{desc}",
         "on-click": "pavucontrol",
-        "tooltip": false
+        "on-click-middle": "pamixer --toggle-mute",
+        "on-click-right": "~/.config/sway/scripts/menu audio"
     },
 
-    "backlight": {
-    	"device": "intel_backlight",
-    	"format": "sol {percent}%"
+    "sway/language": {
+        "format": "{short}",
+        "tooltip-format": "{long}",
+        "on-click": "swaymsg input type:keyboard xkb_switch_layout next"
     },
 
-    "power-profiles-daemon": {
-  	"format": "{icon}",
-  	"tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-  	"tooltip": true,
-  	"format-icons": {
-  	  "default": "nrm",
-  	  "performance": "per",
-  	  "balanced": "bal",
-  	  "power-saver": "eco"
-  	  }
+    "tray": { "icon-size": 14, "spacing": 8 },
+
+    "custom/notifications": {
+        "exec": "swaync-client -swb",
+        "return-type": "json",
+        "restart-interval": 2,
+        "format": "{icon} {text}",
+        "format-icons": {
+            "default": "msg",
+            "dnd-none": "dnd",
+            "dnd-notification": "dnd",
+            "dnd-inhibited-none": "dnd",
+            "dnd-inhibited-notification": "dnd"
+        },
+        "tooltip": false,
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
     },
+
+    "custom/power": {
+        "format": "pwr",
+        "tooltip": false,
+        "on-click": "~/.config/sway/scripts/menu power"
+    }
 }
