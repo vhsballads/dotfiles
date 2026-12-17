@@ -67,6 +67,15 @@
 !swaylock/*
 !wob/*
 
+# git never looks inside an ignored folder, so the folders themselves have to be
+# un-ignored too or new files in them are skipped silently
+!sway/
+!waybar/
+!rofi/
+!swaync/
+!swaylock/
+!wob/
+
 # sway helpers, btop themes
 !sway/**
 !btop/**
