@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# shot screen|output|window|pick|area  copy|save|edit
+# shot screen|output|window|pick|area  copy|save|edit|text
 dir=$(xdg-user-dir PICTURES)/Screenshots
 file=$dir/$(date +%Y-%m-%d_%H-%M-%S).png
 mkdir -p "$dir"
@@ -19,4 +19,11 @@ case $2 in
     copy) grim "${args[@]}" - | wl-copy -t image/png && notify-send -e -t 2000 "screenshot copied" ;;
     save) grim "${args[@]}" "$file" && notify-send -t 4000 "screenshot saved" "${file/#$HOME/\~}" ;;
     edit) grim "${args[@]}" - | satty -f - -o "$file" --copy-command wl-copy --early-exit ;;
+    text)
+        command -v tesseract >/dev/null || { notify-send "copy text" "needs: sudo dnf install tesseract"; exit 1; }
+        # bigger and grey reads better
+        t=$(grim "${args[@]}" - | magick - -resize 200% -colorspace gray png:- | tesseract stdin stdout 2>/dev/null)
+        if [ -n "${t//[[:space:]]/}" ]; then
+            printf '%s' "$t" | wl-copy && notify-send -e -t 3000 "text copied" "${t:0:120}"
+        else notify-send -e -t 3000 "no text found"; fi ;;
 esac

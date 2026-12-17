@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# record : pick an area and record it; run again to stop. Saved in Videos.
+bar() { pkill -RTMIN+8 -x waybar; }
+if pgrep -x wf-recorder >/dev/null; then pkill -INT -x wf-recorder; exit; fi
+command -v wf-recorder >/dev/null || { notify-send "record" "needs: sudo dnf install wf-recorder"; exit 1; }
+area=$(slurp -b 00000066 -c eeeeeeaa -w 1) || exit 0
+dir=$(xdg-user-dir VIDEOS)/Recordings; mkdir -p "$dir"
+file=$dir/$(date +%Y-%m-%d_%H-%M-%S).mp4
+# Fedora's own ffmpeg has no libx264, so use whichever encoder exists
+codec=libopenh264
+ffmpeg -hide_banner -encoders 2>/dev/null | grep -qw libx264 && codec=libx264
+wf-recorder -g "$area" -c "$codec" -x yuv420p -f "$file" >/dev/null 2>&1 & pid=$!
+sleep 0.4; bar
+wait $pid; bar
+if [ -s "$file" ]; then notify-send -t 4000 "recording saved" "${file/#$HOME/\~}"
+else notify-send "record" "recording failed"; fi

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# jump <desktop-id> <name regex>
+# Focus the app if it is open (again: cycle its windows), otherwise start it.
+next=$(swaymsg -t get_tree | jq -r --arg re "$2" '
+    [..|objects|select(.pid? and (((.app_id // .window_properties.class) // "")|test($re;"i")))]
+    | if length == 0 then empty
+      else (map(.focused)|index(true)) as $i
+        | .[if $i == null then 0 else ($i+1) % length end].id end')
+if [ -n "$next" ]; then swaymsg -q "[con_id=$next] focus"
+else gtk-launch "$1" || notify-send -e "jump" "could not start $1"; fi

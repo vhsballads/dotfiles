@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+# Split along the longer side of the focused window, so new ones form a grid.
+# Leaves tabbed, stacked, floating and fullscreen windows alone.
+import fcntl, os, sys
+import i3ipc
+
+lock = open(os.environ["SWAYSOCK"] + ".autotile", "w")
+try:
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except OSError:
+    sys.exit(0)
+
+def tile(ipc, _event):
+    con = ipc.get_tree().find_focused()
+    if not con or con.type != "con" or con.fullscreen_mode:
+        return
+    if con.floating and "on" in con.floating:
+        return
+    if con.parent.layout not in ("splith", "splitv"):
+        return
+    want = "splitv" if con.rect.height > con.rect.width else "splith"
+    if con.parent.layout != want:
+        ipc.command(f"[con_id={con.id}] {want}")
+
+ipc = i3ipc.Connection()
+ipc.on("window::focus", tile)
+ipc.main()

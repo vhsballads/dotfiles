@@ -5,6 +5,7 @@
     "modules-left": ["sway/workspaces", "sway/mode", "sway/window"],
     "modules-center": ["clock"],
     "modules-right": [
+        "custom/record",
         "mpris",
         "group/sys",
         "battery",
@@ -42,6 +43,15 @@
         },
         "on-click": "swaync-client -t -sw",
         "on-click-right": "gnome-calendar"
+    },
+
+    // only there while recording; click stops
+    "custom/record": {
+        "exec": "pgrep -x wf-recorder >/dev/null && echo rec; true",
+        "interval": "once",
+        "signal": 8,
+        "tooltip": false,
+        "on-click": "~/.config/sway/scripts/record"
     },
 
     "mpris": {

@@ -21,6 +21,7 @@ tooltip {
 tooltip label { padding: 4px; }
 
 #mode,
+#custom-record,
 #clock,
 #mpris,
 #cpu,
@@ -102,3 +103,5 @@ label#window { color: #999999; }
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: #ff5555;
 }
+
+#custom-record { color: #ff5555; }

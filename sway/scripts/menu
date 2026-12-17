@@ -111,8 +111,52 @@ sure() { [ "$(printf 'no\nyes\n' | ask "$1?")" = yes ]; }
 
 keys() { sed -n 's/^#: //p' ~/.config/sway/config.d/30-keys.conf | ask keys >/dev/null; }
 night() { "$here/night" toggle; }
+text() { "$here/shot" area text; }
+record() { "$here/record"; }
 
-all='apps windows files clipboard run wifi bluetooth audio profile night wallpaper keys power'
+# type a sum, enter shows the answer, enter again copies it
+calc() {
+    r=
+    while e=$( { [ -z "$r" ] || printf '%s\n' "$r"; } | ask calc); do
+        [ -n "$e" ] || exit
+        if [ "$e" = "$r" ]; then printf '%s' "$r" | wl-copy; say "copied" "$r"; exit; fi
+        r=$(printf 'scale=8; %s\n' "$e" | BC_LINE_LENGTH=0 timeout 2 bc -l 2>/dev/null | head -n 1 |
+            sed -E '/\./s/0+$//; s/\.$//; s/^(-?)\./\10./')
+        [ -n "$r" ] || r="can't work that out"
+    done
+}
+
+# one line, added to the notes that super+u opens
+note() {
+    n=$(ask note -lines 0 </dev/null) || exit
+    [ -n "$n" ] && printf -- '- %s  %s\n' "$(date '+%Y-%m-%d %H:%M')" "$n" >>~/Documents/notes.md && say "noted" "$n"
+}
+
+# "10 tea" = ten minutes, then a popup that says tea
+timer() {
+    read -r mins what < <(printf '%s\n' '5' '10' '25 focus' '60' | ask 'minutes, name')
+    [[ $mins =~ ^[0-9]{1,4}$ ]] || exit
+    what=${what:-timer}
+    say "$what" "in $mins min"
+    setsid -f bash -c 'sleep "$1"; notify-send -u critical "$2" "time is up"; canberra-gtk-play -i complete' \
+        _ $((10#$mins * 60)) "$what" >/dev/null 2>&1
+}
+
+colour() {
+    p=$(slurp -p -b 00000000) || exit
+    hex=$(grim -g "$p" -t ppm - | magick - -depth 8 -format '%[hex:p{0,0}]' info:)
+    [ -n "$hex" ] && printf '#%s' "${hex:0:6}" | wl-copy && say "colour copied" "#${hex:0:6}"
+}
+
+# stop a frozen program, biggest memory users first
+processes() {
+    c=$(ps -u "$USER" -o pid=,rss=,comm= --sort=-rss | head -n 40 |
+        awk '{ p=$1; m=$2; $1=$2=""; sub(/^ +/,""); printf "%7d %6d MB  %s\n", p, m/1024, $0 }' | ask stop) || exit
+    read -r pid _ _ name <<<"$c"
+    [[ $pid =~ ^[0-9]+$ ]] && sure "stop $name" && kill "$pid"
+}
+
+all='apps windows files clipboard calc note timer text record colour processes run wifi bluetooth audio profile night wallpaper keys power'
 pick=$1
 [ -n "$pick" ] || pick=$(tr ' ' '\n' <<<"$all" | ask menu) || exit
 case " $all " in *" $pick "*) "$pick" ;; esac
