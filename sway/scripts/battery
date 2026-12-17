@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Warn once at 15% and again at 7% while on battery.
+bat=/sys/class/power_supply/BAT0
+[ -r "$bat/capacity" ] || exit 0
+exec 9>"$XDG_RUNTIME_DIR/battery-warn.lock"; flock -n 9 || exit 0
+warned=100
+while :; do
+    read -r pct <"$bat/capacity"; read -r status <"$bat/status"
+    if [ "$status" != Discharging ]; then
+        warned=100
+    elif [ "$pct" -le 7 ] && [ "$warned" -gt 7 ]; then
+        warned=7;  notify-send -u critical "battery $pct%" "plug in now"
+    elif [ "$pct" -le 15 ] && [ "$warned" -gt 15 ]; then
+        warned=15; notify-send -u critical "battery $pct%" "time to plug in"
+    fi
+    sleep 60 9>&-
+done

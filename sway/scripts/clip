@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Save what was just copied to the clipboard history, unless the app marked it
+# as a password (run by wl-paste --watch, which feeds the content on stdin).
+if wl-paste --list-types 2>/dev/null | grep -qx 'x-kde-passwordManagerHint'; then
+    cat >/dev/null
+    exit 0
+fi
+exec cliphist store
