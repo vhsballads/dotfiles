@@ -30,12 +30,24 @@ export PATH="$HOME/.cargo/bin:$PATH"
 
 # DEFAULT CLIENT FOR PASSWORDS
 
-export SSH_AUTH_SOCK=/home/obadiah/.bitwarden-ssh-agent.sock
-
-export SSH_AUTH_SOCK=~/.var/app/com.bitwarden.desktop/.bitwarden-ssh-agent.sock
-
-export SSH_AUTH_SOCK=/home/obadiah/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock
+export SSH_AUTH_SOCK="$HOME/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock"
 
 # NNN SETTINGS
 
-export NO_COLOR=1
+alias nnn='NO_COLOR=1 nnn'
+
+# HISTORY
+
+HISTSIZE=100000
+HISTFILESIZE=200000
+HISTCONTROL=ignoreboth:erasedups
+shopt -s histappend
+
+# SHELL TOOLS (each one only loads if it is installed)
+
+if [[ $- == *i* ]]; then
+    # ctrl+r history, ctrl+t files, alt+c folders
+    command -v fzf >/dev/null && eval "$(fzf --bash)"
+    # z <part of a folder name>
+    command -v zoxide >/dev/null && eval "$(zoxide init bash)"
+fi
