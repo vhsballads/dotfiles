@@ -88,3 +88,19 @@
 !superfile/**
 !firefox/**
 !screenshots/*
+
+# gtk / qt theme: mono colours shared by gnome and sway
+# (gtk-3.0/bookmarks stays out: it lists personal folders)
+!gtk-3.0/
+!gtk-4.0/
+!qt5ct/
+!qt6ct/
+!environment.d/
+!gtk-3.0/gtk.css
+!gtk-3.0/settings.ini
+!gtk-4.0/gtk.css
+!gtk-4.0/settings.ini
+!qt5ct/**
+!qt6ct/**
+!environment.d/90-qt-theme.conf
+!kdeglobals

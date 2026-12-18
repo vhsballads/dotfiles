@@ -1,0 +1,45 @@
+/* mono palette — matches sway/pywal (#101010 / #b9b9b9 / white accents) */
+@define-color accent_color #eeeeee;
+@define-color accent_bg_color #d0d0d0;
+@define-color accent_fg_color #101010;
+@define-color destructive_color #ff5555;
+@define-color destructive_bg_color #c03a3a;
+@define-color destructive_fg_color #ffffff;
+@define-color error_color #ff5555;
+@define-color window_bg_color #101010;
+@define-color window_fg_color #b9b9b9;
+@define-color view_bg_color #0c0c0c;
+@define-color view_fg_color #b9b9b9;
+@define-color headerbar_bg_color #141414;
+@define-color headerbar_fg_color #eeeeee;
+@define-color headerbar_backdrop_color #101010;
+@define-color headerbar_border_color rgba(255,255,255,0.10);
+@define-color sidebar_bg_color #121212;
+@define-color sidebar_fg_color #b9b9b9;
+@define-color sidebar_backdrop_color #101010;
+@define-color secondary_sidebar_bg_color #101010;
+@define-color card_bg_color rgba(255,255,255,0.04);
+@define-color card_fg_color #b9b9b9;
+@define-color dialog_bg_color #141414;
+@define-color dialog_fg_color #b9b9b9;
+@define-color popover_bg_color #181818;
+@define-color popover_fg_color #b9b9b9;
+@define-color thumbnail_bg_color #181818;
+
+:root {
+  --accent-color: #eeeeee; --accent-bg-color: #d0d0d0; --accent-fg-color: #101010;
+  --destructive-color: #ff5555; --error-color: #ff5555;
+  --window-bg-color: #101010; --window-fg-color: #b9b9b9;
+  --view-bg-color: #0c0c0c; --view-fg-color: #b9b9b9;
+  --headerbar-bg-color: #141414; --headerbar-fg-color: #eeeeee;
+  --headerbar-backdrop-color: #101010; --headerbar-border-color: rgba(255,255,255,0.10);
+  --sidebar-bg-color: #121212; --sidebar-fg-color: #b9b9b9; --sidebar-backdrop-color: #101010;
+  --secondary-sidebar-bg-color: #101010;
+  --card-bg-color: rgba(255,255,255,0.04); --card-fg-color: #b9b9b9;
+  --dialog-bg-color: #141414; --dialog-fg-color: #b9b9b9;
+  --popover-bg-color: #181818; --popover-fg-color: #b9b9b9;
+  --window-radius: 0px;
+}
+/* sharp windows + thin light border, like sway */
+window.csd, window.csd > .titlebar, window.csd headerbar { border-radius: 0; }
+window.csd { box-shadow: 0 0 0 1px rgba(255,255,255,0.15), 0 4px 12px rgba(0,0,0,0.5); }
